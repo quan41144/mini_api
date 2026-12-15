@@ -3,6 +3,7 @@ package com.example.miniapi.service.impl;
 import com.example.miniapi.dto.CompanyRequest;
 import com.example.miniapi.dto.CompanyResponse;
 import com.example.miniapi.entity.Company;
+import com.example.miniapi.exception.ConflictException;
 import com.example.miniapi.exception.ResourceNotFoundException;
 import com.example.miniapi.repository.CompanyRepository;
 import com.example.miniapi.service.CompanyService;
@@ -19,10 +20,14 @@ public class CompanyServiceImpl implements CompanyService {
     @Override
     @Transactional
     public CompanyResponse create(CompanyRequest req) {
+        String name = req.name().trim();
+        if (companyRepository.existsByNameIgnoreCase(name)) {
+            throw new ConflictException("Tên công ty đã tồn tại");
+        }
         Company company = Company.builder()
-                .name(req.name().trim())
+                .name(name)
                 .address(req.address().trim())
-                .website(req.website())
+                .website(req.website().trim())
                 .build();
         return CompanyResponse.from(companyRepository.save(company));
     }
@@ -43,9 +48,13 @@ public class CompanyServiceImpl implements CompanyService {
     @Transactional
     public CompanyResponse update(Long id, CompanyRequest req) {
         Company company = findEntity(id);
-        company.setName(req.name().trim());
+        String name = req.name().trim();
+        if (companyRepository.existsByNameIgnoreCaseAndIdNot(name, id)) {
+            throw new ConflictException("Tên công ty đã tồn tại");
+        }
+        company.setName(name);
         company.setAddress(req.address().trim());
-        company.setWebsite(req.website());
+        company.setWebsite(req.website().trim());
         return CompanyResponse.from(companyRepository.save(company));
     }
 

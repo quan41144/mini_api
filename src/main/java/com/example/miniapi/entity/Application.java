@@ -8,11 +8,12 @@ import lombok.NoArgsConstructor;
 
 import java.time.LocalDateTime;
 
+@Entity
 @AllArgsConstructor
 @NoArgsConstructor
 @Data
 @Builder
-@Table(name = "applications", uniqueConstraints = {@UniqueConstraint(name = "uk_application_job_email", columnNames = {"job_id", "email"})})
+@Table(name = "applications", uniqueConstraints = {@UniqueConstraint(name = "uq_application_job_email", columnNames = {"job_id", "email"})})
 public class Application {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -27,7 +28,7 @@ public class Application {
     private String email;
     @Column(name = "link_cv", nullable = false, columnDefinition = "text")
     private String linkCV;
-    @Column(name = "app_date", nullable = false, updatable = false)
+    @Column(name = "application_date", nullable = false, updatable = false)
     private LocalDateTime applicationDate;
 
     @PrePersist

@@ -1,6 +1,6 @@
 create table companies(
     company_id bigserial primary key,
-    name varchar(255) not null,
+    name varchar(200) not null unique,
     address text not null,
     website text not null
 );
@@ -18,7 +18,7 @@ create table jobs(
 
 create table applications(
     application_id bigserial primary key,
-    job_id bigint not null references jobs(id) on delete cascade,
+    job_id bigint not null references jobs(job_id) on delete cascade,
     full_name varchar(200) not null,
     email varchar(200) not null,
     link_cv text not null,

@@ -21,7 +21,7 @@ public class JobSpecification {
                 ));
             }
             if (location != null && !location.isBlank()) {
-                predicates.add(cb.like(cb.lower(root.get("location")), "%" + location.trim().toLowerCase() + "%"));
+                predicates.add(cb.like(cb.lower(root.get("address")), "%" + location.trim().toLowerCase() + "%"));
             }
             if (status != null) {
                 predicates.add(cb.equal(root.get("status"), status));

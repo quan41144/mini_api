@@ -10,6 +10,7 @@ import lombok.NoArgsConstructor;
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
 
+@Entity
 @AllArgsConstructor
 @NoArgsConstructor
 @Data
@@ -24,9 +25,9 @@ public class Job {
     private String title;
     @Column(nullable = false, columnDefinition = "text")
     private String description;
-    @Column(name = "salary_min", nullable = false)
+    @Column(name = "salary_min", nullable = false, precision = 15, scale = 2)
     private BigDecimal salaryMin;
-    @Column(name = "salary_max", nullable = false)
+    @Column(name = "salary_max", nullable = false, precision = 15, scale = 2)
     private BigDecimal salaryMax;
     @Column(nullable = false, columnDefinition = "text")
     private String address;

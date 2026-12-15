@@ -9,7 +9,7 @@ public record ApplicationResponse(
         Long jobId,
         String fullName,
         String email,
-        String cvUrl,
+        String linkCV,
         LocalDateTime appliedAt
 ) {
     public static ApplicationResponse from(Application a) {

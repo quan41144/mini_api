@@ -3,15 +3,16 @@ package com.example.miniapi.dto;
 import com.example.miniapi.common.JobStatus;
 import com.example.miniapi.entity.Job;
 
+import java.math.BigDecimal;
 import java.time.LocalDateTime;
 
 public record JobResponse(
         Long id,
         String title,
         String description,
-        Double salaryMin,
-        Double salaryMax,
-        String location,
+        BigDecimal salaryMin,
+        BigDecimal salaryMax,
+        String address,
         JobStatus status,
         Long companyId,
         String companyName,

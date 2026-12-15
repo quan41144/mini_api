@@ -9,6 +9,7 @@ import com.example.miniapi.exception.BadRequestException;
 import com.example.miniapi.exception.ResourceNotFoundException;
 import com.example.miniapi.repository.CompanyRepository;
 import com.example.miniapi.repository.JobRepository;
+import com.example.miniapi.service.impl.JobServiceImpl;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.InjectMocks;
@@ -25,7 +26,7 @@ import static org.mockito.Mockito.*;
 public class JobServiceTest {
     @Mock private JobRepository jobRepository;
     @Mock private CompanyRepository companyRepository;
-    @InjectMocks private JobService jobService;
+    @InjectMocks private JobServiceImpl jobService;
 
     @Test
     void create_shouldSucceed_whenValidRequest() {

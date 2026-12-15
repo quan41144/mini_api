@@ -10,6 +10,7 @@ import com.example.miniapi.exception.ConflictException;
 import com.example.miniapi.exception.ResourceNotFoundException;
 import com.example.miniapi.repository.ApplicationRepository;
 import com.example.miniapi.repository.JobRepository;
+import com.example.miniapi.service.impl.ApplicationServiceImpl;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.InjectMocks;
@@ -29,7 +30,7 @@ public class ApplicationServiceTest {
     private ApplicationRepository applicationRepository;
     @Mock private JobRepository jobRepository;
     @InjectMocks
-    private ApplicationService applicationService;
+    private ApplicationServiceImpl applicationService;
 
     @Test
     void apply_shouldSucceed_whenJobOpenAndEmailNotDuplicate() {
